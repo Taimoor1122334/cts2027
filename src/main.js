@@ -48,6 +48,28 @@ document.querySelectorAll(".has-dropdown > .nav-link").forEach((trigger) => {
   });
 });
 
+document.querySelectorAll(".has-dropdown").forEach((item) => {
+  item.addEventListener("pointerleave", () => {
+    item.classList.remove("is-dismissed");
+    const active = document.activeElement;
+    if (active && item.contains(active)) active.blur();
+  });
+});
+
+document.querySelectorAll(".dropdown-link").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const href = (link.getAttribute("href") || "").trim();
+    if (href !== "#") return;
+
+    event.preventDefault();
+    link.blur();
+    closeDropdowns();
+
+    const item = link.closest(".has-dropdown");
+    if (item && desktopQuery.matches) item.classList.add("is-dismissed");
+  });
+});
+
 desktopQuery.addEventListener("change", (event) => {
   if (event.matches) closeMenu();
 });
@@ -126,6 +148,43 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   );
 
   motionItems.forEach((item) => motionObserver.observe(item));
+}
+
+const statValues = document.querySelectorAll(".numbers-value[data-count]");
+
+const runCount = (el) => {
+  const target = Number(el.dataset.count);
+  const suffix = el.dataset.suffix || "";
+  const duration = 1100;
+  const start = performance.now();
+
+  const step = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - (1 - progress) ** 3;
+    el.textContent = `${Math.round(target * eased)}${suffix}`;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+
+  requestAnimationFrame(step);
+};
+
+if (!reduceMotion && statValues.length && "IntersectionObserver" in window) {
+  const statObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        window.setTimeout(runCount, Number(el.dataset.delay || 0), el);
+        statObserver.unobserve(el);
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  statValues.forEach((el, index) => {
+    el.dataset.delay = String(index * 90);
+    statObserver.observe(el);
+  });
 }
 
 const countdown = document.querySelector(".countdown-timer");

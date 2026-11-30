@@ -35,6 +35,12 @@
   font-style: normal;
 }
 
+.montserrat-bold {
+  font-family: "montserrat", sans-serif;
+font-weight: 700;
+font-style: normal;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -386,6 +392,24 @@
     visibility: visible;
     transform: translateY(0);
     transition-delay: 0.22s;
+  }
+
+  .has-dropdown.is-dismissed > .dropdown,
+  .has-dropdown.is-dismissed:hover > .dropdown,
+  .has-dropdown.is-dismissed:focus-within > .dropdown {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      visibility 0s linear 0.15s;
+  }
+
+  .has-dropdown.is-dismissed:hover > .nav-link .chevron,
+  .has-dropdown.is-dismissed:focus-within > .nav-link .chevron {
+    transform: translateY(-1px) rotate(45deg);
   }
 
   .dropdown-link {
@@ -1216,6 +1240,74 @@
     object-position: center;
   }
 
+  /* CTS by the numbers */
+  .numbers {
+    background: #0a0a0a;
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .numbers h2 {
+    margin: 0;
+    font-size: clamp(2.4rem, 3.8vw, 3.5rem);
+    line-height: 0.9;
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    margin: clamp(2.25rem, 4vw, 3.25rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .numbers-item {
+    position: relative;
+    padding-top: 1.15rem;
+  }
+
+  .numbers-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.9);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.8s ease;
+    transition-delay: var(--rise-delay, 0s);
+  }
+
+  .numbers-item:first-child::before {
+    background: var(--color-brand);
+  }
+
+  .numbers-item.is-visible::before {
+    transform: scaleX(1);
+  }
+
+  .numbers-value {
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(5rem, 8vw + 1rem, 8rem);
+    line-height: 0.82;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  .numbers-item:first-child .numbers-value {
+    color: var(--color-brand);
+  }
+
+  .numbers-item p:not(.numbers-value) {
+    margin-top: 0.85rem;
+    max-width: 16rem;
+    font-size: clamp(0.98rem, 1.05vw, 1.08rem);
+    line-height: 1.4;
+  }
+
   /* Tracks */
   .tracks {
     background: #0a0a0a;
@@ -1706,6 +1798,11 @@
     align-items: start;
   }
 
+  .numbers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.25rem;
+  }
+
   #about .exhibit-media img {
     aspect-ratio: 1.55 / 1;
   }
@@ -1748,6 +1845,14 @@
 @media (max-width: 540px) {
   .page-wrap {
     padding-inline: 1.15rem;
+  }
+
+  .numbers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .numbers-value {
+    font-size: 4.25rem;
   }
 
   .logo img {
@@ -1849,8 +1954,10 @@
   }
 
   .rise,
-  .rise-img {
+  .rise-img,
+  .numbers-item::before {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 }
