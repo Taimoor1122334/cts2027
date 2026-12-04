@@ -169,6 +169,9 @@
   .mt-15 {
     margin-top: calc(var(--spacing) * 15);
   }
+  .block {
+    display: block;
+  }
   .table {
     display: table;
   }
@@ -204,6 +207,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6.25rem;
   }
   body {
     font-family: var(--font-proxima);
@@ -696,6 +700,53 @@
   .attend .btn {
     margin-top: 1.65rem;
   }
+  .founder {
+    background: #0a0a0a;
+    padding-bottom: clamp(4.25rem, 7vw, 6.5rem);
+  }
+  .founder-grid {
+    display: flex;
+    align-items: center;
+  }
+  .founder-copy {
+    flex: 0 0 60%;
+    max-width: 60%;
+    min-width: 0;
+    padding-right: clamp(1.75rem, 3vw, 3.25rem);
+  }
+  .founder-media {
+    flex: 0 0 40%;
+    max-width: 40%;
+    min-width: 0;
+  }
+  .founder .eyebrow {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+  }
+  .founder h2 {
+    margin-top: 0.7rem;
+    font-size: clamp(3.15rem, 5vw, 4.85rem);
+    line-height: 0.88;
+  }
+  .founder-copy p:not(.eyebrow) {
+    margin-top: 1.15rem;
+    font-size: clamp(1.2rem, 1.45vw, 1.4rem);
+    line-height: 1.5;
+  }
+  .founder-copy p:not(.eyebrow) + p {
+    margin-top: 1.35rem;
+  }
+  .founder .btn {
+    margin-top: 1.65rem;
+  }
+  .founder-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1.35rem;
+  }
   .exhibit {
     background: #0a0a0a;
     padding-top: clamp(2.5rem, 4vw, 3.75rem);
@@ -892,7 +943,7 @@
   }
   .reach {
     background: #0a0a0a;
-    padding-bottom: clamp(4.25rem, 7vw, 6.25rem);
+    padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
   }
   .reach-grid {
     display: grid;
@@ -1613,6 +1664,22 @@
   }
   .attend-grid, .exhibit-grid, .reach-grid, .nearby-grid {
     grid-template-columns: 1fr;
+  }
+  .founder-grid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .founder-copy, .founder-media {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+  .founder-copy {
+    padding-right: 0;
+  }
+  .founder-media {
+    max-width: 22rem;
+    margin-inline: auto;
   }
   #about .conference {
     grid-template-columns: 1fr;

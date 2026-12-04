@@ -59,14 +59,49 @@ document.querySelectorAll(".has-dropdown").forEach((item) => {
 document.querySelectorAll(".dropdown-link").forEach((link) => {
   link.addEventListener("click", (event) => {
     const href = (link.getAttribute("href") || "").trim();
-    if (href !== "#") return;
+    const item = link.closest(".has-dropdown");
+
+    const dismiss = () => {
+      link.blur();
+      closeDropdowns();
+      if (!desktopQuery.matches) closeMenu();
+      if (item && desktopQuery.matches) item.classList.add("is-dismissed");
+    };
+
+    if (href === "#" || href === "") {
+      event.preventDefault();
+      dismiss();
+      return;
+    }
+
+    let url;
+    try {
+      url = new URL(href, location.href);
+    } catch {
+      return;
+    }
+
+    const samePage = pageName(url.pathname) === pageName(location.pathname);
+    if (!samePage || !url.hash) return;
+
+    const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!target) return;
 
     event.preventDefault();
-    link.blur();
-    closeDropdowns();
+    dismiss();
 
-    const item = link.closest(".has-dropdown");
-    if (item && desktopQuery.matches) item.classList.add("is-dismissed");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (location.hash === url.hash) {
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      return;
+    }
+
+    if (reduce) history.pushState(null, "", url.hash);
+    else location.hash = url.hash;
+    if (reduce) {
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+      markNavCurrent();
+    }
   });
 });
 
